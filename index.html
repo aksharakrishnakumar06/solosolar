@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <title>SoloSolar Layout</title>
   <style>
-    
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #f8fafc;
@@ -12,7 +11,6 @@
       margin: 0;
     }
 
-    
     .main-wrapper {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
@@ -21,18 +19,16 @@
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
       width: 100%;
       max-width: 1200px;
-      margin: 0 auto; 
+      margin: 0 auto;
     }
 
-    
     .step-container {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-bottom: 30px; 
+      margin-bottom: 30px;
     }
 
-    
     .step-box {
       display: flex;
       align-items: center;
@@ -45,14 +41,13 @@
       transition: all 0.2s ease-in-out;
     }
 
-    
     .step-box:hover {
       background-color: #f1f5f9;
-      border-color: #cbd5e1;
-      transform: translateY(-1px);
+      border-color: #77f793;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
     }
 
-    
     .step-number {
       background-color: #e2e8f0;
       color: #64748b;
@@ -67,7 +62,6 @@
       flex-shrink: 0;
     }
 
-    
     .step-box small {
       color: #94a3b8;
       font-size: 11px;
@@ -81,7 +75,6 @@
       color: #475569;
     }
 
-    
     .step-box.active {
       background-color: #f0fdf4;
       border: 1.5px solid #86efac;
@@ -101,41 +94,145 @@
       color: #0f172a;
     }
 
-    
     .content-area {
       border-top: 1px solid #e2e8f0;
-      padding-top: 20px;
+      padding-top: 24px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #32852f;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
     }
 
     .content-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       color: #0f172a;
-      margin-bottom: 5px;
+      margin-bottom: 24px;
     }
 
-    .content-subtitle {
-      font-size: 13px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .form-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .pill-badge {
+      font-size: 11px;
+      background-color: #f1f5f9;
       color: #64748b;
-      margin-bottom: 20px;
+      padding: 4px 10px;
+      border-radius: 20px;
     }
 
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #0f172a;
+      background-color: #ffffff;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .gps-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      background-color: #f8fafc;
+      margin-bottom: 16px;
+    }
+
+    .gps-box-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .btn-gps {
+      background-color: #15803d;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gps:hover {
+      background-color: #166534;
+    }
+
+    .coordinates-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Helper class to hide inactive step panel views */
+    .step-panel {
+      display: none;
+    }
     
+    .step-panel.active-panel {
+      display: block;
+    }
+
     @media (max-width: 900px) {
-      .step-container {
-        grid-template-columns: repeat(2, 1fr);
+      .step-container, .form-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  
   <div class="main-wrapper">
     
-    <!-- The 4 Top Boxes -->
+    <!-- Top Step Boxes -->
     <div class="step-container">
-      <div class="step-box active" onclick="selectStep(this)">
+      <div class="step-box active" onclick="switchStep(1)">
         <span class="step-number">1</span>
         <div>
           <small>STEP 1</small>
@@ -143,7 +240,7 @@
         </div>
       </div>
 
-      <div class="step-box" onclick="selectStep(this)">
+      <div class="step-box" onclick="switchStep(2)">
         <span class="step-number">2</span>
         <div>
           <small>STEP 2</small>
@@ -151,7 +248,7 @@
         </div>
       </div>
 
-      <div class="step-box" onclick="selectStep(this)">
+      <div class="step-box" onclick="switchStep(3)">
         <span class="step-number">3</span>
         <div>
           <small>STEP 3</small>
@@ -159,7 +256,7 @@
         </div>
       </div>
 
-      <div class="step-box" onclick="selectStep(this)">
+      <div class="step-box" onclick="switchStep(4)">
         <span class="step-number">4</span>
         <div>
           <small>STEP 4</small>
@@ -168,24 +265,176 @@
       </div>
     </div>
 
-    
+    <!-- Main Content Area -->
     <div class="content-area">
-      <div class="content-title">ADD</div>
-      <div class="content-subtitle">ADD</div>
       
-      <!-- Put your form elements, inputs, grids here -->
-      <p style="color: #64748b; font-size: 14px;">[ ADD ]</p>
+      <!-- STEP 1 PANEL CONTENT -->
+      <div id="step-1-panel" class="step-panel active-panel">
+        <div class="section-tag">PROFILE & GEOLOCATION</div>
+        <div class="content-title">Owner Details & Rooftop Coordinates</div>
+
+        <div class="form-grid">
+          <div>
+            <div class="form-section-header">
+              <span>1. Homeowner Contact & Utility Info</span>
+            </div>
+
+            <div class="input-group">
+              <label>First Name *</label>
+              <input type="text" value="Arjun">
+            </div>
+
+            <div class="input-group">
+              <label>Last Name *</label>
+              <input type="text" value="Natarajan">
+            </div>
+
+            <div class="input-group">
+              <label>Phone Number *</label>
+              <input type="text" value="+91 98401 55219">
+            </div>
+
+            <div class="input-group">
+              <label>Email Address *</label>
+              <input type="text" value="arjun.n@campus.edu.in">
+            </div>
+          </div>
+
+          <div>
+            <div class="form-section-header">
+              <span>2. Rooftop Coordinate Capture</span>
+            </div>
+
+            <div class="gps-box">
+              <div class="gps-box-header">Automatic Browser GPS</div>
+              <button class="btn-gps">Find my location</button>
+            </div>
+
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 8px; text-transform: uppercase;">
+              Or use Manual Coordinate
+            </div>
+
+            <div class="coordinates-row">
+              <div class="input-group">
+                <label>Latitude (°N)</label>
+                <input type="text" value="13.0827">
+              </div>
+              <div class="input-group">
+                <label>Longitude (°E)</label>
+                <input type="text" value="80.2707">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 PANEL CONTENT -->
+      <div id="step-2-panel" class="step-panel">
+        <div class="section-tag">STEP 2 OF 4 • ROOFTOP SPECS & ANGLES</div>
+        <div class="content-title">Roof Dimensions & Solar Orientations</div>
+
+        <div class="form-grid">
+          <div>
+            <div class="form-section-header">
+              <span>1. Roof Surface Specifications</span>
+            </div>
+
+            <div class="input-group">
+              <label>Roof Type *</label>
+              <select>
+                <option>Flat Concrete Roof</option>
+                <option>Sloped Metal Sheet</option>
+                <option>Tiled Roof</option>
+                <option>Asbestos / Composite</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Usable Roof Area (sq. ft) *</label>
+              <input type="number" value="1200" placeholder="e.g. 800">
+            </div>
+
+            <div class="input-group">
+              <label>Building Height (Floors)</label>
+              <input type="number" value="2" placeholder="e.g. 3">
+            </div>
+          </div>
+
+          <div>
+            <div class="form-section-header">
+              <span>2. Tilt & Orientation Parameters</span>
+              <span class="pill-badge">Preset: South-Facing</span>
+            </div>
+
+            <div class="coordinates-row">
+              <div class="input-group">
+                <label>Tilt Angle (° Deg)</label>
+                <input type="text" value="15°">
+              </div>
+              <div class="input-group">
+                <label>Azimuth / Orientation</label>
+                <select>
+                  <option>South (180°)</option>
+                  <option>South-East (135°)</option>
+                  <option>South-West (225°)</option>
+                  <option>East (90°)</option>
+                  <option>West (270°)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Shading Assessment</label>
+              <select>
+                <option>Unshaded / Clear Sky</option>
+                <option>Partial Shadow (Trees/Nearby Buildings)</option>
+                <option>Heavy Shadow</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 PANEL PLACEHOLDER -->
+      <div id="step-3-panel" class="step-panel">
+        <div class="section-tag">STEP 3 OF 4 • API CALCULATION</div>
+        <div class="content-title">Solar Generation Estimate</div>
+        <p style="color: #64748b;">[ Solar API Integration & Generation Data ]</p>
+      </div>
+
+      <!-- STEP 4 PANEL PLACEHOLDER -->
+      <div id="step-4-panel" class="step-panel">
+        <div class="section-tag">STEP 4 OF 4 • FINAL PROPOSAL</div>
+        <div class="content-title">Vendor Quotes & Advertisements</div>
+        <p style="color: #64748b;">[ Vendor Quotes and Promotional Packages ]</p>
+      </div>
+
     </div>
 
   </div>
 
   <script>
-    function selectStep(element) {
+    function switchStep(stepNumber) {
+      // 1. Update step header box active styles
       const allSteps = document.querySelectorAll('.step-box');
-      allSteps.forEach(box => box.classList.remove('active'));
-      element.classList.add('active');
+      allSteps.forEach((box, idx) => {
+        if (idx + 1 === stepNumber) {
+          box.classList.add('active');
+        } else {
+          box.classList.remove('active');
+        }
+      });
+
+      // 2. Hide all content panels
+      const allPanels = document.querySelectorAll('.step-panel');
+      allPanels.forEach(panel => panel.classList.remove('active-panel'));
+
+      // 3. Show selected step panel content
+      const targetPanel = document.getElementById(`step-${stepNumber}-panel`);
+      if (targetPanel) {
+        targetPanel.classList.add('active-panel');
+      }
     }
   </script>
 </body>
 </html>
-
